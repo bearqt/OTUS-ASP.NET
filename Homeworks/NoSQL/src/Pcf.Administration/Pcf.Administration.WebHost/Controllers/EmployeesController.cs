@@ -18,10 +18,12 @@ namespace Pcf.Administration.WebHost.Controllers
         : ControllerBase
     {
         private readonly IRepository<Employee> _employeeRepository;
+        private readonly IRepository<Role> _roleRepository;
 
-        public EmployeesController(IRepository<Employee> employeeRepository)
+        public EmployeesController(IRepository<Employee> employeeRepository, IRepository<Role> roleRepository)
         {
             _employeeRepository = employeeRepository;
+            _roleRepository = roleRepository;
         }
         
         /// <summary>
@@ -53,6 +55,7 @@ namespace Pcf.Administration.WebHost.Controllers
         public async Task<ActionResult<EmployeeResponse>> GetEmployeeByIdAsync(Guid id)
         {
             var employee = await _employeeRepository.GetByIdAsync(id);
+            var role = await _roleRepository.GetByIdAsync(employee.RoleId);
 
             if (employee == null)
                 return NotFound();
@@ -64,8 +67,8 @@ namespace Pcf.Administration.WebHost.Controllers
                 Role = new RoleItemResponse()
                 {
                     Id = employee.Id,
-                    Name = employee.Role.Name,
-                    Description = employee.Role.Description
+                    Name = role?.Name,
+                    Description = role?.Description
                 },
                 FullName = employee.FullName,
                 AppliedPromocodesCount = employee.AppliedPromocodesCount
