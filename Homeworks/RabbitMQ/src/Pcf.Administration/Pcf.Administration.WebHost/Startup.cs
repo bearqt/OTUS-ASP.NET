@@ -10,6 +10,9 @@ using Pcf.Administration.DataAccess.Repositories;
 using Pcf.Administration.DataAccess.Data;
 using Pcf.Administration.Core.Abstractions.Repositories;
 using System;
+using MassTransit;
+using Pcf.Administration.WebHost.Consumers;
+using Pcf.Administration.Core.Services;
 
 namespace Pcf.Administration.WebHost
 {
@@ -37,6 +40,7 @@ namespace Pcf.Administration.WebHost
                 x.UseSnakeCaseNamingConvention();
                 x.UseLazyLoadingProxies();
             });
+            services.AddScoped<IEmployeeService, EmployeeService>();
 
             AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
@@ -44,6 +48,24 @@ namespace Pcf.Administration.WebHost
             {
                 options.Title = "PromoCode Factory Administration API Doc";
                 options.Version = "1.0";
+            });
+
+
+            services.AddMassTransit(x =>
+            {
+                x.AddConsumer<NotifyAdminEventConsumer>();
+                x.UsingRabbitMq((context, cfg) =>
+                {
+                    cfg.Host("localhost", "/", h =>
+                    {
+                        h.Username("rmuser");
+                        h.Password("rmpassword");
+                    });
+                    cfg.ReceiveEndpoint("admin-queue", ep =>
+                    {
+                        ep.ConfigureConsumer<NotifyAdminEventConsumer>(context);
+                    });
+                });
             });
         }
 
