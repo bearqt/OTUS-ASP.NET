@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Pcf.GivingToCustomer.WebHost.Models
+namespace Pcf.GivingToCustomer.Common.Models
 {
     /// <example>
     /// {

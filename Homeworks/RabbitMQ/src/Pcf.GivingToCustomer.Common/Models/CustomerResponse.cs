@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Pcf.GivingToCustomer.Core.Domain;
 
-namespace Pcf.GivingToCustomer.WebHost.Models
+namespace Pcf.GivingToCustomer.Common.Models
 {
     public class CustomerResponse
     {

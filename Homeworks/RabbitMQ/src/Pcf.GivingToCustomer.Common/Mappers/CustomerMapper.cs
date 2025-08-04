@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Pcf.GivingToCustomer.Common.Models;
 using Pcf.GivingToCustomer.Core.Domain;
-using Pcf.GivingToCustomer.WebHost.Models;
 
-namespace Pcf.GivingToCustomer.WebHost.Mappers
+namespace Pcf.GivingToCustomer.Common.Mappers
 {
     public class CustomerMapper
     {

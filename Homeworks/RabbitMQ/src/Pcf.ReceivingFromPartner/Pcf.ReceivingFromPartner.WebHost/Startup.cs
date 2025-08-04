@@ -36,10 +36,13 @@ namespace Pcf.ReceivingFromPartner.WebHost
             services.AddScoped<INotificationGateway, NotificationGateway>();
             services.AddScoped<IDbInitializer, EfDbInitializer>();
 
-            services.AddHttpClient<IGivingPromoCodeToCustomerGateway, GivingPromoCodeToCustomerGateway>(c =>
-            {
-                c.BaseAddress = new Uri(Configuration["IntegrationSettings:GivingToCustomerApiUrl"]);
-            });
+            //services.AddHttpClient<IGivingPromoCodeToCustomerGateway, GivingPromoCodeToCustomerGateway>(c =>
+            //{
+            //    c.BaseAddress = new Uri(Configuration["IntegrationSettings:GivingToCustomerApiUrl"]);
+            //});
+
+            services.AddScoped<IGivingPromoCodeToCustomerGateway, GivingPromoCodeToCustomerGatewayGRPC>(_ => 
+                new GivingPromoCodeToCustomerGatewayGRPC(Configuration["IntegrationSettings:GivingToCustomerApiUrl"]));
 
             services.AddHttpClient<IAdministrationGateway, AdministrationGateway>(c =>
             {

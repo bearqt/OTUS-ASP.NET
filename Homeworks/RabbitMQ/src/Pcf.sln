@@ -39,6 +39,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Pcf.Administration.Integrat
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pcf.Common.DTO", "Pcf.Common.DTO\Pcf.Common.DTO.csproj", "{78D2D57E-4B6F-CAFA-836B-12E34E0C879B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pcf.GivingToCustomer.Common", "Pcf.GivingToCustomer.Common\Pcf.GivingToCustomer.Common.csproj", "{CD45A65F-9825-482C-BCD0-7CE5F21DA451}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -105,6 +107,10 @@ Global
 		{78D2D57E-4B6F-CAFA-836B-12E34E0C879B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{78D2D57E-4B6F-CAFA-836B-12E34E0C879B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{78D2D57E-4B6F-CAFA-836B-12E34E0C879B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CD45A65F-9825-482C-BCD0-7CE5F21DA451}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CD45A65F-9825-482C-BCD0-7CE5F21DA451}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CD45A65F-9825-482C-BCD0-7CE5F21DA451}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CD45A65F-9825-482C-BCD0-7CE5F21DA451}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -124,6 +130,7 @@ Global
 		{9CA552AE-FAAA-40B5-BC89-040F041CA48E} = {45AAAE31-1D5D-400B-ADAA-DE16D7B95BD5}
 		{3C4538FC-B200-4DC1-B278-DE43800B0BE3} = {45AAAE31-1D5D-400B-ADAA-DE16D7B95BD5}
 		{38F1FFB6-5EBF-4EDF-B74E-AF29B0F1ABF7} = {92A39EB2-4342-42A8-A30F-36DB3B5D2C95}
+		{CD45A65F-9825-482C-BCD0-7CE5F21DA451} = {F097559C-FEF3-49AE-A893-C9061181CEE2}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {CF62697A-DE5B-4008-94A5-128D0A915DF3}
